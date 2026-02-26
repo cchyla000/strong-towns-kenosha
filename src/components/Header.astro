@@ -1,0 +1,37 @@
+---
+const currentPath = Astro.url.pathname;
+const navLinks = [
+  { href: '/', label: 'Home' },
+  { href: '/show-up', label: 'Show Up' },
+  { href: '/progress', label: 'Our Progress' },
+  { href: '/connect', label: 'Connect' },
+];
+---
+
+<header class="header">
+  <a href="/" class="logo">Strong Towns Kenosha</a>
+  <button type="button" class="menu-toggle" aria-label="Open menu" aria-expanded="false">
+    <span class="menu-icon"></span>
+  </button>
+  <nav class="nav" aria-label="Main">
+    <ul class="nav-list">
+      {navLinks.map(({ href, label }) => (
+        <li>
+          <a href={href} class:list={['nav-link', { active: currentPath === href || (href !== '/' && currentPath.startsWith(href)) }]}>
+            {label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</header>
+
+<script>
+  document.querySelector('.menu-toggle')?.addEventListener('click', () => {
+    const btn = document.querySelector('.menu-toggle');
+    const nav = document.querySelector('.nav');
+    const open = btn?.getAttribute('aria-expanded') === 'true';
+    btn?.setAttribute('aria-expanded', String(!open));
+    nav?.classList.toggle('open', !open);
+  });
+</script>

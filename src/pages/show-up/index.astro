@@ -1,0 +1,39 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Hero from '../../components/Hero.astro';
+import EventCard from '../../components/EventCard.astro';
+import { getCollection } from 'astro:content';
+
+const events = await getCollection('events');
+const sortedEvents = events.sort((a, b) => a.data.date.getTime() - b.data.date.getTime());
+---
+
+<Layout title="Show Up" description="Upcoming Strong Towns Kenosha events. The world is run by those who show up!">
+  <Hero
+    title="Show Up."
+    subtitle="The world is run by those who show up! We hope to see you soon."
+  />
+
+  <div class="prose">
+    <p>Want to add an important event to our calendar? <a href="/connect">Contact Us</a></p>
+  </div>
+
+  {sortedEvents.length === 0 ? (
+    <p class="no-events">No upcoming events yet. Check back soon or <a href="/connect">contact us</a> to suggest one.</p>
+  ) : (
+    <section class="events-section">
+      <h2 class="section-title">Upcoming events</h2>
+      {sortedEvents.map((entry) => <EventCard entry={entry} />)}
+    </section>
+  )}
+</Layout>
+
+<style>
+  .events-section {
+    margin-top: var(--space-xl);
+  }
+  .no-events {
+    color: var(--color-text-muted);
+    font-style: italic;
+  }
+</style>

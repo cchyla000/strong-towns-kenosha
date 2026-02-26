@@ -1,0 +1,35 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
+import { getCollection } from 'astro:content';
+---
+
+<Layout title="Home" description="We are Strong Towns advocates in Kenosha. Learn, connect, show up, and follow our progress.">
+  <Hero
+    title="Strong Towns Kenosha"
+    subtitle="We are Strong Towns advocates who live in Kenosha."
+  />
+
+  <div class="prose">
+    <p>
+      Using the <a href="https://www.strongtowns.org/journal/2015/11/11/the-strong-towns-approach" target="_blank" rel="noopener noreferrer">Strong Towns approach</a>, we advocate for our cities to be safe, livable, financially strong, resilient, and inviting.
+    </p>
+    <p>
+      We elevate our local government to serve as the highest level of collaboration for people working together in our cities rather than merely the lowest level in a hierarchy of governments.
+    </p>
+
+    <ol class="steps">
+      <li><strong>1) LEARN</strong> about <a href="https://www.strongtowns.org/" target="_blank" rel="noopener noreferrer">Strong Towns</a> and become a member.</li>
+      <li><strong>2) CONNECT</strong> with us.</li>
+      <li><strong>3) SHOW UP</strong> at an upcoming event.</li>
+      <li><strong>4) FOLLOW</strong> our progress.</li>
+    </ol>
+
+    <h2 class="section-title">Show Up.</h2>
+    <p>The world is run by those who show up! We hope to see you soon.</p>
+    <p>Want to add an important event to our calendar? <a href="/connect">Contact Us</a></p>
+
+    <h2 class="section-title">Support Our Partners</h2>
+    <p><a href="/partners">More here.</a></p>
+  </div>
+</Layout>

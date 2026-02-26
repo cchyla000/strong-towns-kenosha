@@ -1,0 +1,61 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  entry: CollectionEntry<'events'>;
+}
+
+const { entry } = Astro.props;
+const { data, slug } = entry;
+const { Content } = entry;
+const dateFormatted = data.date.toLocaleDateString('en-US', {
+  weekday: 'short',
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
+---
+
+<article class="event-card">
+  <h3 class="event-title">{data.title}</h3>
+  <p class="event-meta">
+    <time datetime={data.date.toISOString()}>{dateFormatted}</time>
+    {data.time && <span> · {data.time}</span>}
+    {data.location && <span> · {data.location}</span>}
+  </p>
+  <div class="event-body">
+    <Content />
+  </div>
+  {data.link && (
+    <a href={data.link} target="_blank" rel="noopener noreferrer" class="btn">
+      Learn more
+    </a>
+  )}
+</article>
+
+<style>
+  .event-card {
+    padding: var(--space-lg) 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+  .event-card:last-child {
+    border-bottom: none;
+  }
+  .event-title {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    margin: 0 0 var(--space-sm);
+    color: var(--color-text);
+  }
+  .event-meta {
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+    margin: 0 0 var(--space-md);
+  }
+  .event-body {
+    margin-bottom: var(--space-md);
+  }
+  .event-body :global(p) {
+    margin: 0 0 var(--space-sm);
+  }
+</style>
